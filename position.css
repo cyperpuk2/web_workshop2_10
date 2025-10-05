@@ -1,0 +1,184 @@
+/* ===================== ТЕМА / ЗМІННІ ===================== */
+:root{
+  /* фон сторінки та контейнера */
+  --bg: #0b1f2c;
+  --surface: #0f2a3c;
+
+  /* текст (шапка/футер) */
+  --text: #dbe4ea;
+
+  /* блоки-колонки */
+  --b2: #cdd7df;
+  --b3: #a6bed1;
+  --b4: #cdd7df;  /* середня */
+  --b5: #a6bed1;  /* права */
+  --b6: #7f97b4;  /* «Скоро в прокаті» */
+
+  /* шапка */
+  --bar: #0c2334;
+
+  --gap: 16px;
+  --bar-h: 72px;
+  --b6-h: 160px;
+  --main-pad: 0px;
+  --center-h: calc(100dvh - (2 * var(--bar-h)) - (2 * var(--main-pad)));
+}
+
+/* ===================== БАЗА ===================== */
+*{ box-sizing: border-box }
+html, body{ height:100% }
+
+body{
+  margin:0;
+  font:16px/1.5 Arial, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  letter-spacing:.1px;
+  color:var(--text);
+  background:var(--bg);
+}
+
+.page{
+  margin:0 auto;
+  background:var(--surface);
+  min-height:100dvh;
+}
+
+/* ===================== ШАПКА / ФУТЕР ===================== */
+.bar{
+  background:var(--bar);
+  color:var(--text);
+  padding:12px 16px;
+  position:relative;
+  min-height:var(--bar-h);
+}
+
+.menu ul{ margin:0; padding:0; list-style:none; white-space:nowrap }
+.menu li{ display:inline-block; margin-right:12px }
+.menu a{
+  color:var(--text);
+  text-decoration:none;
+  font-weight:700;
+  padding:4px 8px;
+  border-radius:6px;
+}
+.menu a:hover{ text-decoration:underline; color:#fff }
+
+.chip{
+  position:absolute; right:16px; top:50%; transform:translateY(-50%);
+  background:#d2dbeb; color:#0c2334;
+  padding:8px 14px; border-radius:8px;
+  box-shadow:0 0 0 1px rgba(0,0,0,.12);
+}
+.chip h2,.chip h3{ margin:0 }
+
+footer.bar{ display:block }
+footer .chip{ left:16px; right:auto }
+footer .copyright{ position:absolute; right:14px; top:40%; margin-top:4px; color:var(--text); opacity:.85 }
+
+/* ===================== КОНТЕНТНІ БЛОКИ ===================== */
+.block{ padding:16px; color:#0d273d }
+.block h1{ margin:0 0 10px; font-size:22px; line-height:1.25; font-weight:800; color:#0d273d }
+.block p { margin:0 0 10px; font-size:16px; line-height:1.55 }
+.block img{ display:block; max-width:100%; height:auto; border-radius:8px }
+
+.block a{
+  color:#0d273d; text-decoration:none;
+  border-bottom:1px solid rgba(13,39,61,.25);
+}
+.block a:hover{ text-decoration:underline; background:#d2dbeb }
+
+.b2{ background:var(--b2) }
+.b3{ background:var(--b3) }
+.b6{ background:var(--b6) }
+
+/* середня/права колонка — фон на cell */
+.mid-col{ background:var(--b4); padding:16px }
+.right-col{ background:var(--b5); padding:16px }
+/* внутрішні секції прозорі */
+.mid-col  > .b4,
+.right-col > .b5{ background:transparent; height:auto; overflow:visible; padding:0 }
+
+/* нуль дрібних зазорів у cell */
+.main-cell > .block:first-child{ margin-top:0 }
+.main-cell > .block:last-child { margin-bottom:0 }
+
+/* ===================== ЛЕЙАУТ (табличний) ===================== */
+.main-table{
+  display:table; width:100%;
+  table-layout:fixed; border-collapse:separate;
+  background:transparent; height:var(--center-h);
+  border-spacing: var(--gap) 0; /* лише горизонтальні відступи */
+}
+.main-row { display:table-row; height:100% }
+.main-cell{ display:table-cell; vertical-align:top; height:100% }
+
+/* ширини колонок */
+.left-col { width:50% }
+.mid-col  { width:24% }
+.right-col{ width:24% }
+
+/* вкладена таблиця вліво (2+3 над 6) */
+.left-row{ display:table-row }
+.left-cell > .block{ height:100%; }
+.left-table{
+  display:table; width:100%;
+  table-layout:fixed; border-collapse:separate; border-spacing:0;
+  
+}
+.left-cell{ display:table-cell; vertical-align:top; width:50% }
+.second-left-cell{ padding-inline: calc(var(--gap)/2) 0 }
+.b6{ overflow:auto; }
+
+/* ===================== КНОПКИ (опція) ===================== */
+.btn{
+  --btn-bg:#0d273d; --btn-fg:#d2dbeb;
+  --btn-bg-hover:#123452; --btn-ring:rgba(210,219,235,.45);
+  display:inline-block; padding:8px 14px; border-radius:10px;
+  font-weight:800; font-size:14px; line-height:1;
+  text-decoration:none; color:var(--btn-fg); background:var(--btn-bg);
+  box-shadow:0 0 0 1px rgba(0,0,0,.08);
+  transition:background-color .15s ease, box-shadow .15s ease, transform .02s ease-in;
+}
+.btn:hover{ background:var(--btn-bg-hover) }
+.btn:active{ transform:translateY(1px) }
+.btn:focus-visible{ outline:none; box-shadow:0 0 0 3px var(--btn-ring) }
+
+.btn--ghost{
+  --btn-bg:transparent; --btn-fg:#0d273d; --btn-bg-hover:rgba(210,219,235,.65);
+  box-shadow:0 0 0 1px rgba(13,39,61,.15);
+}
+
+/* ===================== АДАПТИВ ===================== */
+@media (max-width:1200px){
+  .left-col { width:42% }
+  .mid-col  { width:33% }
+  .right-col{ width:25% }
+}
+
+@media (max-width:980px){
+  .left-col { width:45% }
+  .mid-col  { width:35% }
+  .right-col{ width:20% }
+  .chip{ position:static; transform:none; margin-top:8px }
+}
+
+
+@media (max-width:380px){
+  .block h1{ font-size:18px }
+  body{ font-size:15px }
+}
+
+/* 1) Висота центральної області між хедером і футером */
+.main-table { height: var(--center-h); }
+
+/* 2) Рядок тягнеться на всю висоту таблиці */
+.main-row   { height: 100%; }
+
+/* 3) Усередині лівої колонки: верхня таблиця займає решту після .b6 */
+.left-table { height: calc(90% - var(--b6-h) - var(--gap)); }
+
+/* 4) Рядок і клітинка цієї таблиці — на всю висоту */
+.left-row   { height: 100%; }
+.left-cell  { height: 100%; vertical-align: top; }
+
+/* 5) Контент у клітинці займає клітинку повністю */
+.left-cell > .block { height: 100%; }
